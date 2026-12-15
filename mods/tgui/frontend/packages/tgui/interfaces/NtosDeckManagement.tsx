@@ -12,7 +12,7 @@ import { BooleanLike } from 'tgui-core/react';
 
 import { useBackend } from '../backend';
 import { NTOSData, NtosWindow } from '../layouts/NtosWindow';
-import { sanitizeText } from '../sanitize';
+import { sanitizePaper } from '../sanitize';
 import type { ReportData, ReportField } from './NtosReportEditor';
 
 const DECK_HOME = 1;
@@ -132,7 +132,7 @@ function renderReportFields(
                 <Box
                   inline
                   dangerouslySetInnerHTML={{
-                    __html: sanitizeText(
+                    __html: sanitizePaper(
                       String(field.value ?? ''),
                       REPORT_ALLOWED_TAGS,
                     ),
@@ -160,7 +160,7 @@ function renderReportFields(
           mb={0.5}
           bold
           dangerouslySetInnerHTML={{
-            __html: sanitizeText(
+            __html: sanitizePaper(
               String(field.name ?? ''),
               REPORT_ALLOWED_TAGS,
             ),
@@ -193,7 +193,7 @@ function renderReportFields(
             <Box
               preserveWhitespace
               dangerouslySetInnerHTML={{
-                __html: sanitizeText(
+                __html: sanitizePaper(
                   String(field.value ?? ''),
                   REPORT_ALLOWED_TAGS,
                 ),
@@ -237,9 +237,7 @@ export const NtosDeckManagement = () => {
 
   const renderContent = () => {
     if (!hasProgramAccess) {
-      return (
-        <NoticeBox danger>You do not have program access.</NoticeBox>
-      );
+      return <NoticeBox danger>You do not have program access.</NoticeBox>;
     }
 
     if (prog_state === DECK_HOME) {
@@ -248,9 +246,7 @@ export const NtosDeckManagement = () => {
           <Stack.Item>
             <Section title="Shuttles">
               {shuttles.length === 0 ? (
-                <NoticeBox info>
-                  There are no shuttles in the system.
-                </NoticeBox>
+                <NoticeBox info>There are no shuttles in the system.</NoticeBox>
               ) : (
                 <Stack vertical g={1}>
                   {shuttles.map((shuttle) => {
@@ -562,9 +558,7 @@ export const NtosDeckManagement = () => {
                   <Stack.Item>
                     <Button
                       icon="history"
-                      onClick={() =>
-                        act('history', { shuttle: shuttle_name })
-                      }
+                      onClick={() => act('history', { shuttle: shuttle_name })}
                     >
                       All Missions
                     </Button>

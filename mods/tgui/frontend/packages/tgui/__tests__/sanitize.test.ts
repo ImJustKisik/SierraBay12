@@ -1,4 +1,4 @@
-import { sanitizeText } from '../sanitize';
+import { sanitizePaper, sanitizeText } from '../sanitize';
 
 describe('sanitizeText', () => {
   test('strips dangerous tags and event handlers', () => {
@@ -31,5 +31,37 @@ describe('sanitizeText', () => {
   test('preserves safe formatting tags', () => {
     const input = '<b>bold</b><i>italic</i><span>text</span>';
     expect(sanitizeText(input)).toBe(input);
+  });
+});
+
+describe('sanitizePaper', () => {
+  test('keeps pencode logos and headers', () => {
+    const input =
+      '<H1>Title</H1><center><img src = ntlogo.png></center>' +
+      '<img src = bluentlogo.png>';
+    const clean = sanitizePaper(input);
+    expect(clean).toContain('<h1>Title</h1>');
+    expect(clean).toContain('<img src="ntlogo.png">');
+    expect(clean).toContain('<img src="bluentlogo.png">');
+  });
+
+  test('drops images that are not bare local png files', () => {
+    const dirty =
+      '<img src="x" onerror="alert(1)">' +
+      '<img src="https://example.com/logo.png">' +
+      '<img src="javascript:alert(2)">' +
+      '<img src="../secret/logo.png">' +
+      '<img src="logo.gif">' +
+      '<a href="https://example.net">link</a><b>ok</b>';
+    const clean = sanitizePaper(dirty);
+    expect(clean).not.toContain('<img');
+    expect(clean).not.toContain('onerror');
+    expect(clean).not.toContain('<a');
+    expect(clean).toContain('<b>ok</b>');
+  });
+
+  test('does not leave its image hook behind for sanitizeText', () => {
+    sanitizePaper('<img src = ntlogo.png>');
+    expect(sanitizeText('<img src = ntlogo.png><b>ok</b>')).toBe('<b>ok</b>');
   });
 });

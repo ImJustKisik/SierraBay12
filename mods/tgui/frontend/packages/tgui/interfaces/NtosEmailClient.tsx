@@ -11,7 +11,7 @@ import { BooleanLike } from 'tgui-core/react';
 
 import { useBackend } from '../backend';
 import { NTOSData, NtosWindow } from '../layouts/NtosWindow';
-import { sanitizeText } from '../sanitize';
+import { sanitizePaper } from '../sanitize';
 
 type Folder = 'Inbox' | 'Sent' | 'Spam' | 'Deleted';
 
@@ -82,7 +82,7 @@ const wrapText = { overflowWrap: 'anywhere' } as const;
 const MailBody = ({ body }: { body: string }) => (
   <Box
     style={{ ...wrapText, overflowX: 'auto' }}
-    dangerouslySetInnerHTML={{ __html: sanitizeText(body, mailTags) }}
+    dangerouslySetInnerHTML={{ __html: sanitizePaper(body, mailTags) }}
   />
 );
 

@@ -12,7 +12,7 @@ import {
 } from 'tgui-core/components';
 
 import { useBackend } from '../../backend';
-import { sanitizeText } from '../../sanitize';
+import { sanitizePaper } from '../../sanitize';
 import { SecMateData } from './types';
 
 export const PersonnelTab = () => {
@@ -229,7 +229,7 @@ export const PersonnelTab = () => {
               <Box
                 preserveWhitespace
                 dangerouslySetInnerHTML={{
-                  __html: sanitizeText(
+                  __html: sanitizePaper(
                     String(selected_person.sec_record ?? ''),
                   ),
                 }}

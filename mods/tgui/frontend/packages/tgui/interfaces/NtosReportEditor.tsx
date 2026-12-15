@@ -13,7 +13,7 @@ import { BooleanLike } from 'tgui-core/react';
 
 import { useBackend } from '../backend';
 import { NTOSData, NtosWindow } from '../layouts/NtosWindow';
-import { sanitizeText } from '../sanitize';
+import { sanitizePaper } from '../sanitize';
 
 const REPORTS_VIEW = 1;
 const REPORTS_DOWNLOAD = 2;
@@ -210,7 +210,7 @@ export const NtosReportEditor = () => {
                 <Box
                   inline
                   dangerouslySetInnerHTML={{
-                    __html: sanitizeText(
+                    __html: sanitizePaper(
                       String(field.value ?? ''),
                       REPORT_ALLOWED_TAGS,
                     ),
@@ -237,7 +237,7 @@ export const NtosReportEditor = () => {
           mt={index > 0 ? 1 : 0}
           mb={0.5}
           dangerouslySetInnerHTML={{
-            __html: sanitizeText(
+            __html: sanitizePaper(
               String(field.name ?? ''),
               REPORT_ALLOWED_TAGS,
             ),
@@ -260,10 +260,7 @@ export const NtosReportEditor = () => {
           mt={1}
           buttons={
             canEditField && (
-              <Button
-                icon="pen"
-                onClick={() => act('edit', { ID: field.ID })}
-              >
+              <Button icon="pen" onClick={() => act('edit', { ID: field.ID })}>
                 Edit
               </Button>
             )
@@ -273,7 +270,7 @@ export const NtosReportEditor = () => {
             <Box
               preserveWhitespace
               dangerouslySetInnerHTML={{
-                __html: sanitizeText(
+                __html: sanitizePaper(
                   String(field.value ?? ''),
                   REPORT_ALLOWED_TAGS,
                 ),
@@ -448,10 +445,7 @@ export const NtosReportEditor = () => {
                           </>
                         ) : (
                           <Stack.Item>
-                            <Button
-                              icon="times"
-                              onClick={() => act('discard')}
-                            >
+                            <Button icon="times" onClick={() => act('discard')}>
                               Close Report
                             </Button>
                           </Stack.Item>

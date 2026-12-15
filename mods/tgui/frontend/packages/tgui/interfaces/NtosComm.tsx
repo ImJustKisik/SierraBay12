@@ -14,7 +14,7 @@ import { BooleanLike } from 'tgui-core/react';
 
 import { useBackend } from '../backend';
 import { NTOSData, NtosWindow } from '../layouts/NtosWindow';
-import { sanitizeText } from '../sanitize';
+import { sanitizePaper } from '../sanitize';
 import { mapNtosProgramIcon } from './common/ntos';
 
 const STATE_DEFAULT = 1;
@@ -198,7 +198,9 @@ export const NtosComm = () => {
                         <Button
                           fluid
                           icon="bullhorn"
-                          disabled={isSilicon || !hasComms || onAnnounceCooldown}
+                          disabled={
+                            isSilicon || !hasComms || onAnnounceCooldown
+                          }
                           tooltip={
                             onAnnounceCooldown
                               ? 'Announcement array is on cooldown (60s).'
@@ -456,7 +458,7 @@ export const NtosComm = () => {
                         <Box
                           preserveWhitespace
                           dangerouslySetInnerHTML={{
-                            __html: sanitizeText(
+                            __html: sanitizePaper(
                               String(message_current.contents ?? ''),
                             ),
                           }}

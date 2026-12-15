@@ -16,7 +16,7 @@ import { BooleanLike } from 'tgui-core/react';
 import { resolveAsset } from '../assets';
 import { useBackend } from '../backend';
 import { NTOSData, NtosWindow } from '../layouts/NtosWindow';
-import { sanitizeText } from '../sanitize';
+import { sanitizePaper, sanitizeText } from '../sanitize';
 
 type FileEntry = {
   name: string;
@@ -353,7 +353,7 @@ export const NtosFileManager = () => {
                 {Boolean(filedata) && (
                   <Box
                     dangerouslySetInnerHTML={{
-                      __html: sanitizeText(
+                      __html: sanitizePaper(
                         filedata as string,
                         FILE_ALLOWED_TAGS,
                         [],

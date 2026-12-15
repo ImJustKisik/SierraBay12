@@ -12,7 +12,7 @@ import {
 } from 'tgui-core/components';
 
 import { NTOSData, NtosWindow } from '../layouts/NtosWindow';
-import { sanitizeText } from '../sanitize';
+import { sanitizePaper } from '../sanitize';
 
 type CrewRecordSummary = {
   id: number;
@@ -269,7 +269,7 @@ export const NtosCrewRecords = () => {
                         <Box
                           inline
                           dangerouslySetInnerHTML={{
-                            __html: sanitizeText(String(field.value ?? '')),
+                            __html: sanitizePaper(String(field.value ?? '')),
                           }}
                         />
                       </LabeledList.Item>
@@ -296,7 +296,7 @@ export const NtosCrewRecords = () => {
                     <Box
                       preserveWhitespace
                       dangerouslySetInnerHTML={{
-                        __html: sanitizeText(String(field.value ?? '')),
+                        __html: sanitizePaper(String(field.value ?? '')),
                       }}
                     />
                   </Section>
