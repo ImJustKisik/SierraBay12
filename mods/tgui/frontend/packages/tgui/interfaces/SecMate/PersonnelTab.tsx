@@ -12,6 +12,7 @@ import {
 } from 'tgui-core/components';
 
 import { useBackend } from '../../backend';
+import { sanitizeText } from '../../sanitize';
 import { SecMateData } from './types';
 
 export const PersonnelTab = () => {
@@ -89,11 +90,6 @@ export const PersonnelTab = () => {
                       selected_person.criminal_status
                     )}
                   </LabeledList.Item>
-                  {Boolean(selected_person.sec_record) && (
-                    <LabeledList.Item label="Security Notes">
-                      <Box preserveWhitespace>{selected_person.sec_record}</Box>
-                    </LabeledList.Item>
-                  )}
                 </LabeledList>
               </Stack.Item>
             </Stack>
@@ -226,6 +222,21 @@ export const PersonnelTab = () => {
             )}
           </Section>
         </Stack.Item>
+
+        {Boolean(selected_person.sec_record) && (
+          <Stack.Item>
+            <Section title="Security Notes">
+              <Box
+                preserveWhitespace
+                dangerouslySetInnerHTML={{
+                  __html: sanitizeText(
+                    String(selected_person.sec_record ?? ''),
+                  ),
+                }}
+              />
+            </Section>
+          </Stack.Item>
+        )}
       </Stack>
     );
   }

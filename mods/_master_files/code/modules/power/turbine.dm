@@ -96,12 +96,7 @@
 			var/opening = !door_status
 			door_status = opening
 			for(var/obj/machinery/door/blast/D in doors)
-				if(opening)
-					spawn(0)
-						D.open()
-				else
-					spawn(0)
-						D.close()
+				invoke_async(D, opening ? /obj/machinery/door/proc/open : /obj/machinery/door/proc/close)
 			return TRUE
 
 		if("view")
