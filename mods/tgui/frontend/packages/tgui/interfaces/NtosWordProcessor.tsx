@@ -15,7 +15,7 @@ import { BooleanLike } from 'tgui-core/react';
 
 import { useBackend } from '../backend';
 import { NTOSData, NtosWindow } from '../layouts/NtosWindow';
-import { sanitizeText } from '../sanitize';
+import { sanitizePaper } from '../sanitize';
 
 type WordFileEntry = {
   name: string;
@@ -187,10 +187,7 @@ export const NtosWordProcessor = () => {
                       </Button>
                     </Stack.Item>
                     <Stack.Item>
-                      <Button
-                        icon="file"
-                        onClick={() => act('PRG_newfile')}
-                      >
+                      <Button icon="file" onClick={() => act('PRG_newfile')}>
                         New Document
                       </Button>
                     </Stack.Item>
@@ -522,7 +519,7 @@ export const NtosWordProcessor = () => {
                         {filedata ? (
                           <Box
                             dangerouslySetInnerHTML={{
-                              __html: sanitizeText(
+                              __html: sanitizePaper(
                                 filedata,
                                 FILE_ALLOWED_TAGS,
                                 [],

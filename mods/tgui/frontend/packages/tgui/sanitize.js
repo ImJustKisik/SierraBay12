@@ -48,3 +48,38 @@ export const sanitizeText = (input, tags = defTag, forbidAttr = defAttr) => {
     FORBID_ATTR: forbidAttr,
   });
 };
+
+// pencode2html turns logo tags like [ntlogo] into <img src = ntlogo.png>,
+// the png itself is already in the client cache (client_resource_files).
+const paperTags = ['h1', 'h2', 'h3', 'img'];
+// Only bare local file names, no paths, schemes or external hosts.
+const paperImageUri = /^[\w-]+\.png$/i;
+
+const dropImageWithoutSource = (node) => {
+  if (node.nodeName === 'IMG' && !node.getAttribute('src')) {
+    node.remove();
+  }
+};
+
+/**
+ * sanitizeText for paper/pencode HTML: also keeps headers and logo images.
+ *
+ * @param {string} input
+ * @param {array} tags
+ * @param {array} forbidAttr
+ */
+export const sanitizePaper = (input, tags = defTag, forbidAttr = defAttr) => {
+  // Drop images whose src did not pass the filter instead of leaving <img>.
+  DOMPurify.addHook('afterSanitizeAttributes', dropImageWithoutSource);
+  try {
+    return DOMPurify.sanitize(input, {
+      // No spread of a Set here: .swcrc builds in loose mode, where
+      // [...set] turns into [set] and would allow no tags at all.
+      ALLOWED_TAGS: tags.concat(paperTags.filter((t) => !tags.includes(t))),
+      FORBID_ATTR: forbidAttr,
+      ALLOWED_URI_REGEXP: paperImageUri,
+    });
+  } finally {
+    DOMPurify.removeHook('afterSanitizeAttributes');
+  }
+};

@@ -369,7 +369,7 @@
 /proc/secmate_punishment_to_text(datum/computer_file/data/punishment/P)
 	if(!istype(P))
 		return ""
-	. = "\[center]\[h3][GLOB.using_map.station_name] Notice of Punishment\[/center]\[/h3] \[b]System: \[/b][GLOB.using_map.system_name]"
+	. = "\[center]\[h3][GLOB.using_map.station_name] Notice of Punishment\[/h3]\[/center]\[b]System: \[/b][GLOB.using_map.system_name]"
 	. += "\n\n\[b]Offender: \[/b][secmate_escape_pencode(P.fields["offender_name"])]"
 	. += "\n\[b]Position: \[/b][secmate_escape_pencode(P.fields["offender_job"])]"
 	. += "\n\[b]Punishment Type: \[/b][secmate_escape_pencode(P.fields["type"])]"

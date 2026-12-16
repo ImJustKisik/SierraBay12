@@ -11,7 +11,7 @@ import type { BooleanLike } from 'tgui-core/react';
 
 import { useBackend } from '../backend';
 import { type NTOSData, NtosWindow } from '../layouts/NtosWindow';
-import { sanitizeText } from '../sanitize';
+import { sanitizePaper } from '../sanitize';
 
 export type NtosScannerData = NTOSData & {
   scanner_name?: string | null;
@@ -142,18 +142,14 @@ const ScannerControls = () => {
             <Button
               icon="power-off"
               selected={Boolean(scanner_enabled)}
-              onClick={() =>
-                act('PC_enable_component', { ref: scanner_ref })
-              }
+              onClick={() => act('PC_enable_component', { ref: scanner_ref })}
             >
               Enabled
             </Button>
             <Button
               icon="ban"
               selected={!scanner_enabled}
-              onClick={() =>
-                act('PC_disable_component', { ref: scanner_ref })
-              }
+              onClick={() => act('PC_disable_component', { ref: scanner_ref })}
             >
               Disabled
             </Button>
@@ -208,7 +204,7 @@ const ScanPreview = () => {
         {data_buffer ? (
           <Box
             dangerouslySetInnerHTML={{
-              __html: sanitizeText(data_buffer, SCAN_ALLOWED_TAGS, []),
+              __html: sanitizePaper(data_buffer, SCAN_ALLOWED_TAGS, []),
             }}
           />
         ) : (

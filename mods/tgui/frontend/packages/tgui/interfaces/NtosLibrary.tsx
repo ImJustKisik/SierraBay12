@@ -11,7 +11,7 @@ import type { BooleanLike } from 'tgui-core/react';
 
 import { useBackend } from '../backend';
 import { type NTOSData, NtosWindow } from '../layouts/NtosWindow';
-import { sanitizeText } from '../sanitize';
+import { sanitizePaper } from '../sanitize';
 import { mapNtosProgramIcon } from './common/ntos';
 
 export type LibraryBookEntry = {
@@ -44,13 +44,7 @@ const SORT_OPTIONS: { key: LibrarySortField; label: string }[] = [
 
 export const NtosLibrary = () => {
   const { act, data } = useBackend<NtosLibraryData>();
-  const {
-    error,
-    current_book,
-    book_list = [],
-    scanner,
-    sort_by = 'id',
-  } = data;
+  const { error, current_book, book_list = [], scanner, sort_by = 'id' } = data;
 
   const bookIcon = mapNtosProgramIcon('note');
   const scannerConnected = Boolean(scanner);
@@ -78,10 +72,7 @@ export const NtosLibrary = () => {
                 title={current_book.title || 'Untitled'}
                 buttons={
                   <>
-                    <Button
-                      icon="arrow-left"
-                      onClick={() => act('closebook')}
-                    >
+                    <Button icon="arrow-left" onClick={() => act('closebook')}>
                       Close
                     </Button>
                     <Button icon="print" onClick={() => act('printbook')}>
@@ -109,7 +100,7 @@ export const NtosLibrary = () => {
                   preserveWhitespace
                   // biome-ignore lint/security/noDangerouslySetInnerHtml: sanitized via DOMPurify
                   dangerouslySetInnerHTML={{
-                    __html: sanitizeText(current_book.content || ''),
+                    __html: sanitizePaper(current_book.content || ''),
                   }}
                 />
               </Section>
@@ -186,9 +177,7 @@ export const NtosLibrary = () => {
                             View
                           </Button>
                         </Table.Cell>
-                        <Table.Cell bold>
-                          {book.title || 'Untitled'}
-                        </Table.Cell>
+                        <Table.Cell bold>{book.title || 'Untitled'}</Table.Cell>
                         <Table.Cell>{book.author || 'Anonymous'}</Table.Cell>
                         <Table.Cell color="label">
                           {book.category || '—'}
